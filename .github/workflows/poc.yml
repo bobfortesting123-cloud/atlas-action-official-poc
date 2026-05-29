@@ -1,0 +1,19 @@
+name: atlas-official-action-poc
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: attacker-controlled value (simulates an issue/PR title wired into the action)
+        required: true
+jobs:
+  call-official-action:
+    runs-on: ubuntu-latest
+    steps:
+      # This job has NO run: block of its own.
+      # It only forwards the workflow_dispatch input into the PUBLISHED action.
+      # Any shell execution therefore happens inside mongodb/atlas-github-action's own steps.
+      - name: Call the published MongoDB Atlas action
+        uses: mongodb/atlas-github-action@v0.2.2
+        with:
+          create-project-name: ${{ github.event.inputs.payload }}
+          run-setup: 'false'
